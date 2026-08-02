@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legends of Dragon — Roblox Hızlanma Oyunu Wiki</title>
+  <meta name="description" content="Legends of Dragon resmi wiki ve rehber sitesi. Hızlanma taktikleri, evcil hayvanlar, eşyalar ve liderlik tablosu." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dragon: {
+              dark: '#0a1410',
+              green: '#1a3a2a',
+              burgundy: '#4a1528',
+              scale: '#2a3530',
+              ember: '#ff6b2b',
+              frost: '#4dd9ff',
+              gold: '#c9a227',
+            }
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            body: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="font-body bg-dragon-dark text-gray-100 overflow-x-hidden">
+
+  <!-- Dragon breath overlay -->
+  <div id="breath-overlay" class="breath-overlay" aria-hidden="true"></div>
+
+  <!-- Floating particles -->
+  <div id="particles" class="particles" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 nav-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#" class="flex items-center gap-3 group" data-nav="home">
+          <div class="logo-dragon wing-hover">
+            <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 4L8 20h8v16h16V20h8L24 4z" fill="url(#logoGrad)" stroke="#ff6b2b" stroke-width="1.5"/>
+              <path d="M18 28c-4 2-6 6-6 10" stroke="#4dd9ff" stroke-width="2" stroke-linecap="round" class="wing-left"/>
+              <path d="M30 28c4 2 6 6 6 10" stroke="#4dd9ff" stroke-width="2" stroke-linecap="round" class="wing-right"/>
+              <defs>
+                <linearGradient id="logoGrad" x1="24" y1="4" x2="24" y2="36">
+                  <stop stop-color="#1a3a2a"/>
+                  <stop offset="1" stop-color="#4a1528"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-bold text-lg text-white group-hover:text-dragon-ember transition-colors">Legends of Dragon</span>
+            <span class="block text-xs text-dragon-frost/70 tracking-widest uppercase">Roblox Wiki</span>
+          </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-1">
+          <button class="nav-btn active" data-nav="home">Ana Sayfa</button>
+          <button class="nav-btn" data-nav="wiki">Wiki / Rehber</button>
+          <button class="nav-btn" data-nav="leaderboard">Liderlik Tablosu</button>
+        </div>
+
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-white/10 transition-colors" aria-label="Menü">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="mobile-menu hidden md:hidden">
+      <button class="nav-btn w-full text-left" data-nav="home">Ana Sayfa</button>
+      <button class="nav-btn w-full text-left" data-nav="wiki">Wiki / Rehber</button>
+      <button class="nav-btn w-full text-left" data-nav="leaderboard">Liderlik Tablosu</button>
+    </div>
+  </nav>
+
+  <main class="pt-16">
+
+    <!-- HOME SECTION -->
+    <section id="section-home" class="page-section active">
+      <header class="hero relative min-h-screen flex items-center">
+        <div class="hero-bg"></div>
+        <div class="hero-scales"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+          <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8 animate-fade-up">
+              <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dragon-green/40 border border-dragon-ember/30 text-dragon-ember text-sm font-medium">
+                <span class="pulse-dot"></span>
+                Roblox Hızlanma Oyunu
+              </div>
+              <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight">
+                <span class="text-white">Ejderha</span>
+                <span class="gradient-text block">Efsanelerini Yaz</span>
+              </h1>
+              <p class="text-lg text-gray-300 max-w-xl leading-relaxed">
+                Legends of Dragon'da ejderhaları eğit, hızını artır ve efsanevi zirvelere uç. 
+                Bu wiki'de oyunun tüm sırlarını, en iyi taktikleri ve en hızlı oyuncuları keşfet.
+              </p>
+              <div class="flex flex-wrap gap-4">
+                <a href="https://www.roblox.com" target="_blank" rel="noopener" class="btn-primary wing-btn">
+                  <span class="btn-glow"></span>
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  Hemen Oyna
+                </a>
+                <button class="btn-secondary wing-btn" data-nav="wiki">
+                  Wiki'ye Git
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-4 pt-4">
+                <div class="stat-card">
+                  <div class="text-2xl font-bold text-dragon-frost">50K+</div>
+                  <div class="text-xs text-gray-400 uppercase tracking-wide">Aktif Oyuncu</div>
+                </div>
+                <div class="stat-card">
+                  <div class="text-2xl font-bold text-dragon-ember">120+</div>
+                  <div class="text-xs text-gray-400 uppercase tracking-wide">Evcil Hayvan</div>
+                </div>
+                <div class="stat-card">
+                  <div class="text-2xl font-bold text-dragon-gold">∞</div>
+                  <div class="text-xs text-gray-400 uppercase tracking-wide">Hız Sınırı</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative animate-fade-up delay-200 hidden lg:block">
+              <div class="dragon-showcase">
+                <div class="showcase-ring ring-1"></div>
+                <div class="showcase-ring ring-2"></div>
+                <div class="showcase-ring ring-3"></div>
+                <div class="showcase-core">
+                  <svg viewBox="0 0 200 200" class="w-full h-full dragon-svg">
+                    <defs>
+                      <radialGradient id="dragonGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#ff6b2b" stop-opacity="0.8"/>
+                        <stop offset="100%" stop-color="#4a1528" stop-opacity="0"/>
+                      </radialGradient>
+                      <linearGradient id="scaleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#1a3a2a"/>
+                        <stop offset="50%" stop-color="#2a3530"/>
+                        <stop offset="100%" stop-color="#4a1528"/>
+                      </linearGradient>
+                    </defs>
+                    <circle cx="100" cy="100" r="80" fill="url(#dragonGlow)" class="dragon-pulse"/>
+                    <path d="M100 30 C60 30 40 70 40 100 C40 130 60 160 100 170 C140 160 160 130 160 100 C160 70 140 30 100 30Z" fill="url(#scaleGrad)" stroke="#ff6b2b" stroke-width="2"/>
+                    <ellipse cx="75" cy="85" rx="12" ry="16" fill="#4dd9ff" opacity="0.9"/>
+                    <ellipse cx="125" cy="85" rx="12" ry="16" fill="#4dd9ff" opacity="0.9"/>
+                    <ellipse cx="75" cy="87" rx="5" ry="7" fill="#0a1410"/>
+                    <ellipse cx="125" cy="87" rx="5" ry="7" fill="#0a1410"/>
+                    <path d="M100 110 Q100 130 85 135" stroke="#ff6b2b" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <path d="M55 70 L25 50 L30 75 Z" fill="#1a3a2a" stroke="#4dd9ff" stroke-width="1.5" class="showcase-wing-left"/>
+                    <path d="M145 70 L175 50 L170 75 Z" fill="#1a3a2a" stroke="#4dd9ff" stroke-width="1.5" class="showcase-wing-right"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-indicator">
+          <span>Keşfet</span>
+          <div class="scroll-arrow"></div>
+        </div>
+      </header>
+
+      <!-- Features -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <div class="text-center mb-16">
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mb-4">Oyun Özellikleri</h2>
+          <p class="text-gray-400 max-w-2xl mx-auto">Ejderha temalı hızlanma mekanikleriyle benzersiz bir Roblox deneyimi</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="feature-card wing-btn">
+            <div class="feature-icon ember">⚡</div>
+            <h3 class="font-display text-xl font-semibold mb-2">Hızlanma Sistemi</h3>
+            <p class="text-gray-400 text-sm">Her tıklamada hızını katla. Combo zincirleri kurarak rekor hızlara ulaş.</p>
+          </article>
+          <article class="feature-card wing-btn">
+            <div class="feature-icon frost">🐉</div>
+            <h3 class="font-display text-xl font-semibold mb-2">Ejderha Evcilleştirme</h3>
+            <p class="text-gray-400 text-sm">Ateş, buz ve gölge ejderhalarını topla. Her biri farklı hız bonusu sağlar.</p>
+          </article>
+          <article class="feature-card wing-btn">
+            <div class="feature-icon gold">🏆</div>
+            <h3 class="font-display text-xl font-semibold mb-2">Global Sıralama</h3>
+            <p class="text-gray-400 text-sm">Dünya genelinde en hızlı oyuncular arasına gir ve efsane ol.</p>
+          </article>
+          <article class="feature-card wing-btn">
+            <div class="feature-icon ember">🎒</div>
+            <h3 class="font-display text-xl font-semibold mb-2">Eşya &amp; Yükseltme</h3>
+            <p class="text-gray-400 text-sm">Efsanevi ekipmanlarla hız çarpanlarını maksimuma çıkar.</p>
+          </article>
+          <article class="feature-card wing-btn">
+            <div class="feature-icon frost">🌍</div>
+            <h3 class="font-display text-xl font-semibold mb-2">Çoklu Dünyalar</h3>
+            <p class="text-gray-400 text-sm">Volkanik vadilerden buzul zirvelere kadar keşfedilecek haritalar.</p>
+          </article>
+          <article class="feature-card wing-btn">
+            <div class="feature-icon gold">👥</div>
+            <h3 class="font-display text-xl font-semibold mb-2">Klan Sistemi</h3>
+            <p class="text-gray-400 text-sm">Arkadaşlarınla klan kur, birlikte hız rekorları kır.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WIKI SECTION -->
+    <section id="section-wiki" class="page-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="wiki-header mb-12">
+          <h1 class="font-display text-4xl sm:text-5xl font-bold mb-4">
+            <span class="gradient-text">Wiki &amp; Rehber</span>
+          </h1>
+          <p class="text-gray-400 text-lg">Hızlanma taktikleri, evcil hayvanlar ve eşya rehberleri</p>
+        </div>
+
+        <!-- Wiki tabs -->
+        <div class="wiki-tabs flex flex-wrap gap-2 mb-8">
+          <button class="wiki-tab active" data-wiki-tab="tactics">Hızlanma Taktikleri</button>
+          <button class="wiki-tab" data-wiki-tab="pets">Evcil Hayvanlar</button>
+          <button class="wiki-tab" data-wiki-tab="items">Eşyalar</button>
+        </div>
+
+        <!-- Tactics -->
+        <div id="wiki-tactics" class="wiki-panel active">
+          <div class="grid lg:grid-cols-2 gap-6">
+            <article class="wiki-card">
+              <div class="wiki-card-badge ember">Başlangıç</div>
+              <h3 class="font-display text-xl font-semibold mb-3">Temel Tıklama Ritmi</h3>
+              <p class="text-gray-400 mb-4">Saniyede 6-8 tıklama ideal ritimdir. Combo sayacını kaybetmemek için düzenli aralıklarla tıkla. İlk 30 saniyede hızını %200'e çıkarmayı hedefle.</p>
+              <ul class="wiki-list">
+                <li>Combo x2: 10 ardışık tıklama</li>
+                <li>Combo x5: 50 ardışık tıklama</li>
+                <li>Combo x10: 150 ardışık tıklama (Maksimum bonus)</li>
+              </ul>
+            </article>
+            <article class="wiki-card">
+              <div class="wiki-card-badge frost">Orta Seviye</div>
+              <h3 class="font-display text-xl font-semibold mb-3">Auto-Clicker Stratejisi</h3>
+              <p class="text-gray-400 mb-4">Otomatik tıklayıcıyı combo zirvesinde aktifleştir. Manuel tıklamayla başla, x5 combo'ya ulaştığında auto'ya geç. Bu yöntemle saatlik hız kazancını %40 artırabilirsin.</p>
+              <ul class="wiki-list">
+                <li>Auto-Clicker Seviye 1: 2 tık/saniye</li>
+                <li>Auto-Clicker Seviye 5: 8 tık/saniye</li>
+                <li>Auto-Clicker Seviye 10: 15 tık/saniye</li>
+              </ul>
+            </article>
+            <article class="wiki-card">
+              <div class="wiki-card-badge gold">İleri</div>
+              <h3 class="font-display text-xl font-semibold mb-3">Rebirth Optimizasyonu</h3>
+              <p class="text-gray-400 mb-4">Rebirth yapmadan önce tüm hız bonuslarını maksimuma çıkar. Her rebirth kalıcı %25 hız bonusu verir. İlk rebirth için minimum 1M hız önerilir.</p>
+              <ul class="wiki-list">
+                <li>Rebirth 1: 1M hız gerekli</li>
+                <li>Rebirth 5: 100M hız gerekli</li>
+                <li>Rebirth 10: 10B hız gerekli</li>
+              </ul>
+            </article>
+            <article class="wiki-card">
+              <div class="wiki-card-badge ember">Pro İpucu</div>
+              <h3 class="font-display text-xl font-semibold mb-3">Event Zamanlaması</h3>
+              <p class="text-gray-400 mb-4">Hafta sonu x2 hız eventlerini kaçırma. Ejderha Boss eventinde katılım bonusu al. Gece yarısı (UTC+3) sunucu yenilemesinden sonra bonus penceresi açılır.</p>
+              <ul class="wiki-list">
+                <li>Cumartesi 20:00 — x2 Hız Eventi</li>
+                <li>Pazar 14:00 — Ejderha Boss</li>
+                <li>Her gün 00:00 — Günlük Bonus</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <!-- Pets -->
+        <div id="wiki-pets" class="wiki-panel">
+          <div class="overflow-x-auto">
+            <table class="wiki-table">
+              <thead>
+                <tr>
+                  <th>Evcil Hayvan</th>
+                  <th>Nadirlik</th>
+                  <th>Hız Bonusu</th>
+                  <th>Özel Yetenek</th>
+                  <th>Elde Etme</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="pet-icon">🥚</span> Alev Yavrusu</td>
+                  <td><span class="rarity common">Yaygın</span></td>
+                  <td>+5%</td>
+                  <td>—</td>
+                  <td>Başlangıç hediyesi</td>
+                </tr>
+                <tr>
+                  <td><span class="pet-icon">🐲</span> Yeşil Ejderha</td>
+                  <td><span class="rarity uncommon">Sıradışı</span></td>
+                  <td>+12%</td>
+                  <td>Combo süresi +2sn</td>
+                  <td>Orman Yumurtası</td>
+                </tr>
+                <tr>
+                  <td><span class="pet-icon">🔥</span> İnferno Ejderhası</td>
+                  <td><span class="rarity rare">Nadir</span></td>
+                  <td>+25%</td>
+                  <td>Ateş nefesi: x1.5 geçici hız</td>
+                  <td>Volkan Sandığı</td>
+                </tr>
+                <tr>
+                  <td><span class="pet-icon">❄️</span> Buzul Ejderhası</td>
+                  <td><span class="rarity rare">Nadir</span></td>
+                  <td>+22%</td>
+                  <td>Combo dondurma (1 kez/gün)</td>
+                  <td>Buzul Zirvesi Boss</td>
+                </tr>
+                <tr>
+                  <td><span class="pet-icon">⚡</span> Fırtına Ejderhası</td>
+                  <td><span class="rarity epic">Epik</span></td>
+                  <td>+40%</td>
+                  <td>Şimşek: Anlık +500 hız</td>
+                  <td>Gök Gürültüsü Eventi</td>
+                </tr>
+                <tr>
+                  <td><span class="pet-icon">🌑</span> Gölge Ejderhası</td>
+                  <td><span class="rarity epic">Epik</span></td>
+                  <td>+38%</td>
+                  <td>Gölge klonu: x2 tıklama</td>
+                  <td>Gece Marketi</td>
+                </tr>
+                <tr>
+                  <td><span class="pet-icon">👑</span> Altın Ejderha Kralı</td>
+                  <td><span class="rarity legendary">Efsanevi</span></td>
+                  <td>+75%</td>
+                  <td>Kraliyet Aura: Tüm bonus x2</td>
+                  <td>%0.01 drop — Kral Sandığı</td>
+                </tr>
+                <tr>
+                  <td><span class="pet-icon">💎</span> Kristal Ejderha</td>
+                  <td><span class="rarity mythic">Mitik</span></td>
+                  <td>+100%</td>
+                  <td>Kristalleşme: Rebirth bonus x3</td>
+                  <td>Sezon Pass — Tier 100</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Items -->
+        <div id="wiki-items" class="wiki-panel">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <article class="item-card rarity-uncommon">
+              <div class="item-glow"></div>
+              <div class="item-icon">🗡️</div>
+              <h3 class="font-display font-semibold">Ejderha Pençesi Kılıcı</h3>
+              <p class="text-sm text-gray-400">Tıklama başına +3 hız</p>
+              <div class="item-stats">
+                <span>Seviye: 1-50</span>
+                <span>Fiyat: 500 🪙</span>
+              </div>
+            </article>
+            <article class="item-card rarity-rare">
+              <div class="item-glow"></div>
+              <div class="item-icon">🛡️</div>
+              <h3 class="font-display font-semibold">Pul Zırhı</h3>
+              <p class="text-sm text-gray-400">Combo süresi +5 saniye</p>
+              <div class="item-stats">
+                <span>Seviye: 1-30</span>
+                <span>Fiyat: 2.500 🪙</span>
+              </div>
+            </article>
+            <article class="item-card rarity-rare">
+              <div class="item-glow"></div>
+              <div class="item-icon">👢</div>
+              <h3 class="font-display font-semibold">Rüzgar Botları</h3>
+              <p class="text-sm text-gray-400">Pasif hız +%8</p>
+              <div class="item-stats">
+                <span>Seviye: 1-40</span>
+                <span>Fiyat: 5.000 🪙</span>
+              </div>
+            </article>
+            <article class="item-card rarity-epic">
+              <div class="item-glow"></div>
+              <div class="item-icon">💍</div>
+              <h3 class="font-display font-semibold">Alev Yüzüğü</h3>
+              <p class="text-sm text-gray-400">Auto-click hızı x1.5</p>
+              <div class="item-stats">
+                <span>Seviye: 1-20</span>
+                <span>Fiyat: 15.000 🪙</span>
+              </div>
+            </article>
+            <article class="item-card rarity-epic">
+              <div class="item-glow"></div>
+              <div class="item-icon">🎩</div>
+              <h3 class="font-display font-semibold">Ejderha Tacı</h3>
+              <p class="text-sm text-gray-400">Tüm pet bonusları +%15</p>
+              <div class="item-stats">
+                <span>Seviye: 1-10</span>
+                <span>Fiyat: 50.000 🪙</span>
+              </div>
+            </article>
+            <article class="item-card rarity-legendary">
+              <div class="item-glow"></div>
+              <div class="item-icon">🔮</div>
+              <h3 class="font-display font-semibold">Ejderha Kalbi</h3>
+              <p class="text-sm text-gray-400">Global hız x2 (30 dakika)</p>
+              <div class="item-stats">
+                <span>Tek kullanımlık</span>
+                <span>Fiyat: 100.000 🪙</span>
+              </div>
+            </article>
+            <article class="item-card rarity-legendary">
+              <div class="item-glow"></div>
+              <div class="item-icon">🪶</div>
+              <h3 class="font-display font-semibold">Efsanevi Kanat</h3>
+              <p class="text-sm text-gray-400">Rebirth bonus +%10 ekstra</p>
+              <div class="item-stats">
+                <span>Seviye: 1-5</span>
+                <span>Fiyat: 250.000 🪙</span>
+              </div>
+            </article>
+            <article class="item-card rarity-mythic">
+              <div class="item-glow"></div>
+              <div class="item-icon">⚗️</div>
+              <h3 class="font-display font-semibold">Ejderha Özü</h3>
+              <p class="text-sm text-gray-400">Kalıcı hız x1.25</p>
+              <div class="item-stats">
+                <span>Max: 1 adet</span>
+                <span>Fiyat: 1M 🪙</span>
+              </div>
+            </article>
+            <article class="item-card rarity-mythic">
+              <div class="item-glow"></div>
+              <div class="item-icon">📜</div>
+              <h3 class="font-display font-semibold">Antik Ejderha Tomarı</h3>
+              <p class="text-sm text-gray-400">Gizli yetenekleri açar</p>
+              <div class="item-stats">
+                <span>Quest ödülü</span>
+                <span>Efsanevi Boss</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD SECTION -->
+    <section id="section-leaderboard" class="page-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="text-center mb-12">
+          <h1 class="font-display text-4xl sm:text-5xl font-bold mb-4">
+            <span class="gradient-text">Liderlik Tablosu</span>
+          </h1>
+          <p class="text-gray-400 text-lg">En hızlı ejderha binicileri — Canlı sıralama</p>
+        </div>
+
+        <!-- Top 3 podium -->
+        <div class="podium grid grid-cols-3 gap-4 max-w-3xl mx-auto mb-12">
+          <div class="podium-place second wing-btn">
+            <div class="podium-avatar">🥈</div>
+            <div class="podium-rank">#2</div>
+            <div class="podium-name">DragonSlayer_TR</div>
+            <div class="podium-speed">847.2B</div>
+            <div class="podium-label">km/s hız</div>
+          </div>
+          <div class="podium-place first wing-btn">
+            <div class="podium-crown">👑</div>
+            <div class="podium-avatar">🥇</div>
+            <div class="podium-rank">#1</div>
+            <div class="podium-name">EjderhaKrali</div>
+            <div class="podium-speed">1.2T</div>
+            <div class="podium-label">km/s hız</div>
+          </div>
+          <div class="podium-place third wing-btn">
+            <div class="podium-avatar">🥉</div>
+            <div class="podium-rank">#3</div>
+            <div class="podium-name">SpeedMaster99</div>
+            <div class="podium-speed">623.8B</div>
+            <div class="podium-label">km/s hız</div>
+          </div>
+        </div>
+
+        <!-- Full leaderboard table -->
+        <div class="leaderboard-table-wrapper">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-display text-xl font-semibold">Tüm Sıralama</h2>
+            <div class="flex gap-2">
+              <button class="filter-btn active" data-filter="all">Tümü</button>
+              <button class="filter-btn" data-filter="weekly">Haftalık</button>
+              <button class="filter-btn" data-filter="monthly">Aylık</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>Sıra</th>
+                  <th>Oyuncu</th>
+                  <th>Hız</th>
+                  <th>Rebirth</th>
+                  <th>En İyi Pet</th>
+                  <th>Değişim</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-body">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <span class="font-display font-bold text-dragon-ember">Legends of Dragon</span>
+          <span class="text-gray-500 text-sm">— Topluluk Wiki</span>
+        </div>
+        <p class="text-gray-500 text-sm">Bu site fan yapımıdır. Roblox Corporation ile bağlantılı değildir.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
